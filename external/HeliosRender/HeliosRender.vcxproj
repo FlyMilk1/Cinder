@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{7E9B4A12-3D5C-4B8F-9A01-5C6D7E8F9012}</ProjectGuid>
+    <RootNamespace>HeliosRender</RootNamespace>
+    <TargetName>HeliosRender</TargetName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;NOMINMAX;DXC_SUPPORT_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)third_party\directx;$(IntDir);$(ProjectDir)third_party\DXCompiler\inc;$(ProjectDir)third_party\DXCompiler\include;$(ProjectDir)third_party\rapidjson;$(ProjectDir)third_party\ufbx;$(ProjectDir)third_party\tinyobjloader;$(ProjectDir)third_party\cgltf;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Lib>
+      <AdditionalDependencies>dxcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)third_party\DXCompiler\lib\x86;$(ProjectDir)third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Lib>
+    <FxCompile>
+      <ShaderModel>6.3</ShaderModel>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;NOMINMAX;DXC_SUPPORT_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)third_party\directx;$(IntDir);$(ProjectDir)third_party\DXCompiler\inc;$(ProjectDir)third_party\DXCompiler\include;$(ProjectDir)third_party\rapidjson;$(ProjectDir)third_party\ufbx;$(ProjectDir)third_party\tinyobjloader;$(ProjectDir)third_party\cgltf;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Lib>
+      <AdditionalDependencies>dxcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)third_party\DXCompiler\lib\x86;$(ProjectDir)third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Lib>
+    <FxCompile>
+      <ShaderModel>6.3</ShaderModel>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;NOMINMAX;DXC_SUPPORT_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)third_party\directx;$(IntDir);$(ProjectDir)third_party\DXCompiler\inc;$(ProjectDir)third_party\DXCompiler\include;$(ProjectDir)third_party\rapidjson;$(ProjectDir)third_party\ufbx;$(ProjectDir)third_party\tinyobjloader;$(ProjectDir)third_party\cgltf;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Lib>
+      <AdditionalDependencies>dxcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)third_party\DXCompiler\lib\x64;$(ProjectDir)third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Lib>
+    <FxCompile>
+      <ShaderModel>6.3</ShaderModel>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;NOMINMAX;DXC_SUPPORT_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)third_party\directx;$(IntDir);$(ProjectDir)third_party\DXCompiler\inc;$(ProjectDir)third_party\DXCompiler\include;$(ProjectDir)third_party\rapidjson;$(ProjectDir)third_party\ufbx;$(ProjectDir)third_party\tinyobjloader;$(ProjectDir)third_party\cgltf;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Lib>
+      <AdditionalDependencies>dxcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)third_party\DXCompiler\lib\x64;$(ProjectDir)third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Lib>
+    <FxCompile>
+      <ShaderModel>6.3</ShaderModel>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\camera\Movement.cpp" />
+    <ClCompile Include="src\renderer\DXRenderer.cpp" />
+    <ClCompile Include="src\renderer\ShaderCompiler.cpp" />
+    <ClCompile Include="src\resources\AccelerationStructureData.cpp" />
+    <ClCompile Include="src\resources\CameraBufferResource.cpp" />
+    <ClCompile Include="src\resources\DXResource.cpp" />
+    <ClCompile Include="src\resources\GPUDefaultHeap.cpp" />
+    <ClCompile Include="src\resources\GPUReadbackHeapResource.cpp" />
+    <ClCompile Include="src\resources\LightResource.cpp" />
+    <ClCompile Include="src\resources\OutputTexture.cpp" />
+    <ClCompile Include="src\resources\RTVResource.cpp" />
+    <ClCompile Include="src\resources\SBTDefaultHeap.cpp" />
+    <ClCompile Include="src\resources\SBTUploadHeap.cpp" />
+    <ClCompile Include="src\resources\VertexBuffer.cpp" />
+    <ClCompile Include="src\scene\MeshLoader.cpp" />
+    <ClCompile Include="src\scene\Scene.cpp" />
+    <ClCompile Include="src\scene\SceneLoader.cpp" />
+    <ClCompile Include="third_party\ufbx\ufbx.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="src\scene\objects\CameraSceneObject.cpp" />
+    <ClCompile Include="src\scene\objects\GeometrySceneObject.cpp" />
+    <ClCompile Include="src\scene\objects\LightSceneObject.cpp" />
+    <ClCompile Include="src\scene\objects\SceneObject.cpp" />
+    <ClCompile Include="src\utils\CustomStopwatch.cpp" />
+    <ClCompile Include="src\utils\Shape.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\HeliosRender.h" />
+    <ClInclude Include="src\camera\CameraBuffer.h" />
+    <ClInclude Include="src\camera\Movement.h" />
+    <ClInclude Include="src\camera\MovementInput.h" />
+    <ClInclude Include="src\renderer\DXRenderer.h" />
+    <ClInclude Include="src\renderer\ShaderCompiler.h" />
+    <ClInclude Include="src\resources\AccelerationStructureData.h" />
+    <ClInclude Include="src\resources\CameraBufferResource.h" />
+    <ClInclude Include="src\resources\DXResource.h" />
+    <ClInclude Include="src\resources\GPUDefaultHeap.h" />
+    <ClInclude Include="src\resources\GPUReadbackHeapResource.h" />
+    <ClInclude Include="src\resources\LightResource.h" />
+    <ClInclude Include="src\resources\OutputTexture.h" />
+    <ClInclude Include="src\resources\RTVResource.h" />
+    <ClInclude Include="src\resources\SBTDefaultHeap.h" />
+    <ClInclude Include="src\resources\SBTUploadHeap.h" />
+    <ClInclude Include="src\resources\VertexBuffer.h" />
+    <ClInclude Include="src\scene\MeshLoader.h" />
+    <ClInclude Include="src\scene\Scene.h" />
+    <ClInclude Include="src\scene\SceneLoader.h" />
+    <ClInclude Include="src\scene\objects\CameraSceneObject.h" />
+    <ClInclude Include="src\scene\objects\GeometrySceneObject.h" />
+    <ClInclude Include="src\scene\objects\LightSceneObject.h" />
+    <ClInclude Include="src\scene\objects\SceneObject.h" />
+    <ClInclude Include="src\utils\CustomStopwatch.h" />
+    <ClInclude Include="src\utils\FPSPresets.h" />
+    <ClInclude Include="src\utils\FrameData.h" />
+    <ClInclude Include="src\utils\Light.h" />
+    <ClInclude Include="src\utils\Shape.h" />
+    <ClInclude Include="src\utils\Vertex.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="shaders\rasterization\ConstColor.hlsl">
+      <EntryPointName>PSMain</EntryPointName>
+      <ShaderType>Pixel</ShaderType>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <VariableName>g_const_color</VariableName>
+      <HeaderFileOutput>$(IntDir)CompiledShaders\%(Filename).hlsl.h</HeaderFileOutput>
+      <ObjectFileOutput>$(IntDir)CompiledObjectFiles\%(Filename).cso</ObjectFileOutput>
+      <AdditionalOptions>-enable-16bit-types %(AdditionalOptions)</AdditionalOptions>
+      <EnableUnboundedDescriptorTables>true</EnableUnboundedDescriptorTables>
+    </FxCompile>
+    <FxCompile Include="shaders\rasterization\ConstColorVS.hlsl">
+      <EntryPointName>VSMain</EntryPointName>
+      <ShaderType>Vertex</ShaderType>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <VariableName>g_const_color_vs</VariableName>
+      <HeaderFileOutput>$(IntDir)CompiledShaders\%(Filename).hlsl.h</HeaderFileOutput>
+      <ObjectFileOutput>$(IntDir)CompiledObjectFiles\%(Filename).cso</ObjectFileOutput>
+      <AdditionalOptions>-enable-16bit-types %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup Condition="'$(Platform)'=='x64'">
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x64\dxcompiler.dll">
+      <FileType>Document</FileType>
+      <DeploymentContent>true</DeploymentContent>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x64\dxil.dll">
+      <FileType>Document</FileType>
+      <DeploymentContent>true</DeploymentContent>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup Condition="'$(Platform)'=='Win32'">
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x86\dxcompiler.dll">
+      <FileType>Document</FileType>
+      <DeploymentContent>true</DeploymentContent>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x86\dxil.dll">
+      <FileType>Document</FileType>
+      <DeploymentContent>true</DeploymentContent>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="shaders\raytracing\ray_tracing_shader.hlsl">
+      <FileType>Document</FileType>
+      <DeploymentContent>true</DeploymentContent>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

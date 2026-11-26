@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "background_color": [0.10, 0.14, 0.22]
+  },
+  "camera": {
+    "position": [0.0, 2.3, -5.8],
+    "rotation": [0.0, 0.0, -0.26]
+  },
+  "lights": [
+    {
+      "position": [4.0, 5.5, -3.0],
+      "intensity": 45.0
+    },
+    {
+      "position": [-4.5, 4.0, -3.5],
+      "intensity": 18.0
+    }
+  ],
+  "objects": [
+    {
+      "name": "Cube",
+      "path": "../models/cube.obj",
+      "position": [-2.0, 0.6, 0.2],
+      "rotation": [0.0, 0.45, 0.0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    {
+      "name": "Pyramid",
+      "path": "../models/pyramid.fbx",
+      "position": [0.0, 0.0, 0.0],
+      "rotation": [0.0, 0.25, 0.0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    {
+      "name": "Octahedron",
+      "path": "../models/octahedron.gltf",
+      "position": [2.0, 0.9, 0.2],
+      "rotation": [0.2, 0.5, 0.0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    {
+      "name": "Floor",
+      "path": "../models/floor.stl",
+      "position": [0.0, 0.0, 0.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0]
+    }
+  ]
+}

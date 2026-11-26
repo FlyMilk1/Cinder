@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Renderer">
+      <UniqueIdentifier>{c617cb24-1b82-44e1-9552-8672fc4db7a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{017edf9d-af98-49d4-84f7-16b5db581112}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene">
+      <UniqueIdentifier>{e26dd00a-f39f-4f77-bb55-c85706de2386}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\Objects">
+      <UniqueIdentifier>{b6ad6dae-c64b-4cc6-aa8f-3bdf7f2499de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Camera">
+      <UniqueIdentifier>{7d814b21-1934-4a57-b3a4-9f257d3e1120}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shaders">
+      <UniqueIdentifier>{e1a21206-aba1-4973-a62f-50aeeb645702}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shaders\Rasterization">
+      <UniqueIdentifier>{5895d7c3-1519-41d4-acc4-3600e3267b7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shaders\RayTracing">
+      <UniqueIdentifier>{341db61f-4e8f-4dec-852f-03704652e133}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utils">
+      <UniqueIdentifier>{61300b9f-5efd-4b5a-b884-2eb238f2d691}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty">
+      <UniqueIdentifier>{b4fbfff9-7ba0-4456-a7e4-493bc9168684}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\DXCompiler">
+      <UniqueIdentifier>{1bee8b11-ca94-4dcc-8c8e-c249dc9786b8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\renderer\DXRenderer.cpp">
+      <Filter>Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\renderer\ShaderCompiler.cpp">
+      <Filter>Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\AccelerationStructureData.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\CameraBufferResource.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\DXResource.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\GPUDefaultHeap.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\GPUReadbackHeapResource.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\LightResource.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\OutputTexture.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\RTVResource.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\SBTDefaultHeap.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\SBTUploadHeap.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resources\VertexBuffer.cpp">
+      <Filter>Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\MeshLoader.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\Scene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\SceneLoader.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\ufbx\ufbx.c">
+      <Filter>ThirdParty</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\objects\CameraSceneObject.cpp">
+      <Filter>Scene\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\objects\GeometrySceneObject.cpp">
+      <Filter>Scene\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\objects\LightSceneObject.cpp">
+      <Filter>Scene\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\objects\SceneObject.cpp">
+      <Filter>Scene\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\camera\Movement.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\CustomStopwatch.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\Shape.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\HeliosRender.h" />
+    <ClInclude Include="src\renderer\DXRenderer.h">
+      <Filter>Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\renderer\ShaderCompiler.h">
+      <Filter>Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\AccelerationStructureData.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\CameraBufferResource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\DXResource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\GPUDefaultHeap.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\GPUReadbackHeapResource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\LightResource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\OutputTexture.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\RTVResource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\SBTDefaultHeap.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\SBTUploadHeap.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\resources\VertexBuffer.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\MeshLoader.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\Scene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\SceneLoader.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\objects\CameraSceneObject.h">
+      <Filter>Scene\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\objects\GeometrySceneObject.h">
+      <Filter>Scene\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\objects\LightSceneObject.h">
+      <Filter>Scene\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\objects\SceneObject.h">
+      <Filter>Scene\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\camera\CameraBuffer.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="src\camera\Movement.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="src\camera\MovementInput.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\CustomStopwatch.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\FPSPresets.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\FrameData.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\Light.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\Shape.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\Vertex.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="shaders\rasterization\ConstColor.hlsl">
+      <Filter>Shaders\Rasterization</Filter>
+    </FxCompile>
+    <FxCompile Include="shaders\rasterization\ConstColorVS.hlsl">
+      <Filter>Shaders\Rasterization</Filter>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x64\dxcompiler.dll">
+      <Filter>ThirdParty\DXCompiler</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x64\dxil.dll">
+      <Filter>ThirdParty\DXCompiler</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x86\dxcompiler.dll">
+      <Filter>ThirdParty\DXCompiler</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="third_party\DXCompiler\bin\x86\dxil.dll">
+      <Filter>ThirdParty\DXCompiler</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="shaders\raytracing\ray_tracing_shader.hlsl">
+      <Filter>Shaders\RayTracing</Filter>
+    </CopyFileToFolders>
+  </ItemGroup>
+</Project>

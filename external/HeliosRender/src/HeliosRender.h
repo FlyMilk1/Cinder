@@ -1,0 +1,15 @@
+#pragma once
+
+#include "renderer/DXRenderer.h"
+#include "scene/Scene.h"
+#include "scene/SceneLoader.h"
+#include "scene/MeshLoader.h"
+#include "scene/objects/CameraSceneObject.h"
+#include "scene/objects/GeometrySceneObject.h"
+#include "scene/objects/LightSceneObject.h"
+#include "camera/Movement.h"
+#include "camera/MovementInput.h"
+#include "utils/FrameData.h"
+#include "utils/FPSPresets.h"
+#include "utils/Shape.h"
+#include "utils/CustomStopwatch.h"

@@ -1,0 +1,36 @@
+# Build outputs
+/x64/
+/Win32/
+HeliosRender/
+/Debug/
+/Release/
+tests/*/x64/
+tests/*/Win32/
+tests/*/Debug/
+tests/*/Release/
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+
+# Keep vendored third-party binaries/libs and asset meshes tracked
+!third_party/**/*.lib
+!assets/**/*.obj
+
+# Visual Studio / IDE user files
+.vs/
+.idea/
+.junie/
+*.user
+*.opendb
+*.VC.db
+*.VC.opendb
+*.suo
+
+# Runtime outputs
+output.ppm
+rendered_preview.*
+*.bmp
