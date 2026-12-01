@@ -222,6 +222,10 @@ void Application::connectIsotopeFromUi()
 	{
 		clientConfig.sceneConfig.sceneId = isotopeSceneIdInput.data();
 	}
+	if (uiOverrideCellSize)
+	{
+		clientConfig.sceneConfig.cellSize = static_cast<double>(uiCellSize);
+	}
 	clientConfig.createSceneOnConnect = uiCreateSceneOnConnect;
 	clientConfig.autoStep = uiAutoStep;
 
@@ -360,6 +364,19 @@ void Application::renderUI()
 		isotopeClient.setAutoStep(uiAutoStep);
 	}
 
+	ImGui::Checkbox("Override Grid Cell Size", &uiOverrideCellSize);
+	ImGui::BeginDisabled(!uiOverrideCellSize);
+	ImGui::DragFloat("Grid Cell Size", &uiCellSize, 0.05f, 0.1f, 100.0f, "%.2f");
+	ImGui::EndDisabled();
+	if (uiCellSize < 0.1f)
+	{
+		uiCellSize = 0.1f;
+	}
+	if (hasPhysicsSnapshot && latestPhysicsSnapshot.effectiveCellSize.has_value())
+	{
+		ImGui::Text("Server effective cell size: %.2f", *latestPhysicsSnapshot.effectiveCellSize);
+	}
+
 	if (ImGui::Button("Connect / Reconnect"))
 	{
 		connectIsotopeFromUi();
@@ -374,6 +391,7 @@ void Application::renderUI()
 	ImGui::BeginDisabled(!isConnected);
 	if (ImGui::Button("Reset Scene"))
 	{
+		isotopeClient.setCellSize(uiOverrideCellSize ? std::optional<double>(uiCellSize) : physicsSceneConfig.cellSize);
 		isotopeClient.recreateScene();
 	}
 	ImGui::SameLine();

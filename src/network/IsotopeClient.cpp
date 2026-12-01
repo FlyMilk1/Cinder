@@ -616,6 +616,12 @@ namespace CinderNetwork
 		return sendInfo.success;
 	}
 
+	void IsotopeClient::setCellSize(std::optional<double> cellSize)
+	{
+		std::lock_guard<std::mutex> lock(impl->stateMutex);
+		impl->config.sceneConfig.cellSize = cellSize;
+	}
+
 	void IsotopeClient::setAutoStep(bool enabled)
 	{
 		{

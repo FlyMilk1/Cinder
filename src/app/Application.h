@@ -66,6 +66,8 @@ private:
 	std::array<char, 128> isotopeSceneIdInput{};
 	bool uiCreateSceneOnConnect = true;
 	bool uiAutoStep = true;
+	bool uiOverrideCellSize = false;
+	float uiCellSize = 2.5f;
 
 	bool rendererInitialized = false;
 	bool showDemoWindow = false;

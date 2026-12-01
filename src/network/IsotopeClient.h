@@ -59,6 +59,8 @@ namespace CinderNetwork
 		bool connect(const IsotopeClientConfig& config);
 		void disconnect();
 		bool recreateScene();
+		// Sets the spatial grid cell size used by subsequent scene (re)creation. nullopt = server default.
+		void setCellSize(std::optional<double> cellSize);
 
 		void setAutoStep(bool enabled);
 		bool isAutoStepEnabled() const;
