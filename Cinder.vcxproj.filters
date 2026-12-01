@@ -22,8 +22,17 @@
     <Filter Include="External\imgui\backends">
       <UniqueIdentifier>{D3C4E5F6-A7B8-4901-C234-56789ABCDEF0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="External\ixwebsocket">
+      <UniqueIdentifier>{A1B2C3D4-1111-4222-8333-444455556666}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source Files\app">
       <UniqueIdentifier>{E4D5F6A7-B8C9-4012-D345-6789ABCDEF01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\network">
+      <UniqueIdentifier>{A2B3C4D5-2222-4333-8444-555566667777}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\physics">
+      <UniqueIdentifier>{A3B4C5D6-3333-4444-8555-666677778888}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\platform">
       <UniqueIdentifier>{F5E6A7B8-C9D0-4123-E456-789ABCDEF012}</UniqueIdentifier>
@@ -37,6 +46,12 @@
     <Filter Include="Header Files\app">
       <UniqueIdentifier>{28B9D0E1-F2A3-4456-B789-ABCDEF012345}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\network">
+      <UniqueIdentifier>{A4B5C6D7-4444-4555-8666-777788889999}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\physics">
+      <UniqueIdentifier>{A5B6C7D8-5555-4666-8777-888899990000}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files\platform">
       <UniqueIdentifier>{39CAE1F2-A3B4-4567-C89A-BCDEF0123456}</UniqueIdentifier>
     </Filter>
@@ -46,6 +61,9 @@
     <Filter Include="Header Files\utils">
       <UniqueIdentifier>{5BECA3B4-C5D6-4789-EABC-DEF012345678}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Assets">
+      <UniqueIdentifier>{A6B7C8D9-6666-4777-8888-999900001111}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Cinder.cpp">
@@ -53,6 +71,15 @@
     </ClCompile>
     <ClCompile Include="src\app\Application.cpp">
       <Filter>Source Files\app</Filter>
+    </ClCompile>
+    <ClCompile Include="src\network\IsotopeClient.cpp">
+      <Filter>Source Files\network</Filter>
+    </ClCompile>
+    <ClCompile Include="src\network\IsotopeProtocol.cpp">
+      <Filter>Source Files\network</Filter>
+    </ClCompile>
+    <ClCompile Include="src\physics\PhysicsSceneLoader.cpp">
+      <Filter>Source Files\physics</Filter>
     </ClCompile>
     <ClCompile Include="src\platform\Win32Window.cpp">
       <Filter>Source Files\platform</Filter>
@@ -84,10 +111,130 @@
     <ClCompile Include="external\imgui\backends\imgui_impl_dx12.cpp">
       <Filter>External\imgui\backends</Filter>
     </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXBench.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXCancellationRequest.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXConnectionState.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXDNSLookup.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXExponentialBackoff.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXGetFreePort.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXGzipCodec.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXHttp.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXHttpClient.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXHttpServer.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXNetSystem.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterrupt.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptEvent.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptFactory.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptPipe.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSetThreadName.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocket.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketConnect.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketFactory.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketServer.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketTLSOptions.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXStrCaseCompare.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUdpSocket.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUrlParser.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUserAgent.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUuid.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocket.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketCloseConstants.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketHandshake.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketHttpHeaders.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflate.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateCodec.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateOptions.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketProxyServer.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketServer.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketTransport.cpp">
+      <Filter>External\ixwebsocket</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\app\Application.h">
       <Filter>Header Files\app</Filter>
+    </ClInclude>
+    <ClInclude Include="src\network\IsotopeClient.h">
+      <Filter>Header Files\network</Filter>
+    </ClInclude>
+    <ClInclude Include="src\network\IsotopeProtocol.h">
+      <Filter>Header Files\network</Filter>
+    </ClInclude>
+    <ClInclude Include="src\physics\PhysicsSceneLoader.h">
+      <Filter>Header Files\physics</Filter>
+    </ClInclude>
+    <ClInclude Include="src\physics\PhysicsTypes.h">
+      <Filter>Header Files\physics</Filter>
     </ClInclude>
     <ClInclude Include="src\platform\Win32Window.h">
       <Filter>Header Files\platform</Filter>
@@ -122,5 +269,160 @@
     <ClInclude Include="external\imgui\backends\imgui_impl_dx12.h">
       <Filter>External\imgui\backends</Filter>
     </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXBase64.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXBench.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXCancellationRequest.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXConnectionState.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXDNSLookup.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXExponentialBackoff.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXGetFreePort.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXGzipCodec.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXHttp.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXHttpClient.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXHttpServer.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXNetSystem.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXProgressCallback.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterrupt.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptEvent.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptFactory.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptPipe.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSetThreadName.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocket.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketConnect.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketFactory.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketServer.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketTLSOptions.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXStrCaseCompare.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUdpSocket.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUniquePtr.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUrlParser.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUserAgent.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUtf8Validator.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUuid.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocket.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketCloseConstants.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketCloseInfo.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketErrorInfo.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketHandshake.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketHandshakeKeyGen.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketHttpHeaders.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketInitResult.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketMessage.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketMessageType.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketOpenInfo.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflate.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateCodec.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateOptions.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketProxyServer.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketSendData.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketSendInfo.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketServer.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketTransport.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketVersion.h">
+      <Filter>External\ixwebsocket</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\scenes\test_scene.crtscene">
+      <Filter>Assets</Filter>
+    </None>
   </ItemGroup>
 </Project>

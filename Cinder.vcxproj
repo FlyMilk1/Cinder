@@ -91,17 +91,17 @@
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\ixwebsocket;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib\x86;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;ws2_32.lib;wsock32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -110,17 +110,17 @@
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\ixwebsocket;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib\x64;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;ws2_32.lib;wsock32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -131,11 +131,11 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\ixwebsocket;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -143,7 +143,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib\x86;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;ws2_32.lib;wsock32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -154,11 +154,11 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\ixwebsocket;$(ProjectDir)external\HeliosRender\src;$(ProjectDir)external\HeliosRender\third_party\directx;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\inc;$(ProjectDir)external\HeliosRender\third_party\rapidjson;$(ProjectDir)external\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Platform)\$(Configuration);$(ProjectDir)external\HeliosRender\HeliosRender\$(Configuration);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -166,12 +166,15 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib\x64;$(ProjectDir)external\HeliosRender\third_party\DXCompiler\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d12.lib;dxgi.lib;dxcompiler.lib;user32.lib;gdi32.lib;ws2_32.lib;wsock32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Cinder.cpp" />
     <ClCompile Include="src\app\Application.cpp" />
+    <ClCompile Include="src\network\IsotopeClient.cpp" />
+    <ClCompile Include="src\network\IsotopeProtocol.cpp" />
+    <ClCompile Include="src\physics\PhysicsSceneLoader.cpp" />
     <ClCompile Include="src\platform\Win32Window.cpp" />
     <ClCompile Include="src\ui\ImGuiLayer.cpp" />
     <ClCompile Include="src\utils\AssetLocator.cpp" />
@@ -182,9 +185,49 @@
     <ClCompile Include="external\imgui\imgui_widgets.cpp" />
     <ClCompile Include="external\imgui\backends\imgui_impl_win32.cpp" />
     <ClCompile Include="external\imgui\backends\imgui_impl_dx12.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXBench.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXCancellationRequest.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXConnectionState.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXDNSLookup.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXExponentialBackoff.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXGetFreePort.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXGzipCodec.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXHttp.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXHttpClient.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXHttpServer.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXNetSystem.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterrupt.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptEvent.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptFactory.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptPipe.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSetThreadName.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocket.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketConnect.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketFactory.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketServer.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketTLSOptions.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXStrCaseCompare.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUdpSocket.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUrlParser.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUserAgent.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXUuid.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocket.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketCloseConstants.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketHandshake.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketHttpHeaders.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflate.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateCodec.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateOptions.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketProxyServer.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketServer.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXWebSocketTransport.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\app\Application.h" />
+    <ClInclude Include="src\network\IsotopeClient.h" />
+    <ClInclude Include="src\network\IsotopeProtocol.h" />
+    <ClInclude Include="src\physics\PhysicsSceneLoader.h" />
+    <ClInclude Include="src\physics\PhysicsTypes.h" />
     <ClInclude Include="src\platform\Win32Window.h" />
     <ClInclude Include="src\ui\ImGuiLayer.h" />
     <ClInclude Include="src\utils\AssetLocator.h" />
@@ -196,6 +239,59 @@
     <ClInclude Include="external\imgui\imstb_truetype.h" />
     <ClInclude Include="external\imgui\backends\imgui_impl_win32.h" />
     <ClInclude Include="external\imgui\backends\imgui_impl_dx12.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXBase64.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXBench.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXCancellationRequest.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXConnectionState.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXDNSLookup.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXExponentialBackoff.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXGetFreePort.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXGzipCodec.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXHttp.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXHttpClient.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXHttpServer.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXNetSystem.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXProgressCallback.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterrupt.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptEvent.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptFactory.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSelectInterruptPipe.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSetThreadName.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocket.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketConnect.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketFactory.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketServer.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketTLSOptions.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXStrCaseCompare.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUdpSocket.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUniquePtr.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUrlParser.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUserAgent.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUtf8Validator.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXUuid.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocket.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketCloseConstants.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketCloseInfo.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketErrorInfo.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketHandshake.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketHandshakeKeyGen.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketHttpHeaders.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketInitResult.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketMessage.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketMessageType.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketOpenInfo.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflate.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateCodec.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketPerMessageDeflateOptions.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketProxyServer.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketSendData.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketSendInfo.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketServer.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketTransport.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXWebSocketVersion.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\scenes\test_scene.crtscene" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="external\HeliosRender\HeliosRender.vcxproj">

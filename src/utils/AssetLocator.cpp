@@ -1,4 +1,6 @@
+#ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
+#endif
 #include <Windows.h>
 
 #include "utils/AssetLocator.h"
@@ -60,10 +62,10 @@ namespace AssetLocator
 			return fs::exists(direct, ec) ? direct : findFile(direct);
 		}
 
-		fs::path scenePath = findFile("external/HeliosRender/assets/scenes/test_scene.crtscene");
+		fs::path scenePath = findFile("assets/scenes/test_scene.crtscene");
 		if (scenePath.empty())
 		{
-			scenePath = findFile("assets/scenes/test_scene.crtscene");
+			scenePath = findFile("external/HeliosRender/assets/scenes/test_scene.crtscene");
 		}
 		return scenePath;
 	}

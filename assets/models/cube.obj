@@ -1,0 +1,29 @@
+# HeliosRender example Wavefront OBJ cube (1.2 x 1.2 x 1.2 centered at origin)
+o Cube
+v -0.6 -0.6 -0.6
+v  0.6 -0.6 -0.6
+v  0.6  0.6 -0.6
+v -0.6  0.6 -0.6
+v -0.6 -0.6  0.6
+v  0.6 -0.6  0.6
+v  0.6  0.6  0.6
+v -0.6  0.6  0.6
+
+# Front (-Z)
+f 1 3 2
+f 1 4 3
+# Back (+Z)
+f 5 6 7
+f 5 7 8
+# Left (-X)
+f 1 5 8
+f 1 8 4
+# Right (+X)
+f 2 3 7
+f 2 7 6
+# Top (+Y)
+f 4 8 7
+f 4 7 3
+# Bottom (-Y)
+f 1 2 6
+f 1 6 5
