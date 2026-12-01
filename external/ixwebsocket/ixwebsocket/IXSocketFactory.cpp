@@ -9,7 +9,9 @@
 #include "IXUniquePtr.h"
 #ifdef IXWEBSOCKET_USE_TLS
 
-#ifdef IXWEBSOCKET_USE_MBED_TLS
+#ifdef IXWEBSOCKET_USE_SCHANNEL
+#include "IXSocketSchannel.h"
+#elif defined(IXWEBSOCKET_USE_MBED_TLS)
 #include "IXSocketMbedTLS.h"
 #elif defined(IXWEBSOCKET_USE_OPEN_SSL)
 #include "IXSocketOpenSSL.h"
@@ -41,7 +43,9 @@ namespace ix
         else
         {
 #ifdef IXWEBSOCKET_USE_TLS
-#if defined(IXWEBSOCKET_USE_MBED_TLS)
+#if defined(IXWEBSOCKET_USE_SCHANNEL)
+            socket = ix::make_unique<SocketSchannel>(tlsOptions, fd);
+#elif defined(IXWEBSOCKET_USE_MBED_TLS)
             socket = ix::make_unique<SocketMbedTLS>(tlsOptions, fd);
 #elif defined(IXWEBSOCKET_USE_OPEN_SSL)
             socket = ix::make_unique<SocketOpenSSL>(tlsOptions, fd);

@@ -68,7 +68,9 @@ namespace ix
 
         // TLS
 #ifdef IXWEBSOCKET_USE_TLS
-#ifdef IXWEBSOCKET_USE_MBED_TLS
+#ifdef IXWEBSOCKET_USE_SCHANNEL
+        ss << " ssl/Schannel";
+#elif defined(IXWEBSOCKET_USE_MBED_TLS)
         ss << " ssl/mbedtls " << MBEDTLS_VERSION_STRING;
 #elif defined(IXWEBSOCKET_USE_OPEN_SSL)
         ss << " ssl/OpenSSL " << OPENSSL_VERSION_TEXT;

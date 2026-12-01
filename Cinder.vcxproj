@@ -91,7 +91,7 @@
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;IXWEBSOCKET_USE_TLS;IXWEBSOCKET_USE_SCHANNEL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
@@ -110,7 +110,7 @@
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;IXWEBSOCKET_USE_TLS;IXWEBSOCKET_USE_SCHANNEL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
@@ -131,7 +131,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;IXWEBSOCKET_USE_TLS;IXWEBSOCKET_USE_SCHANNEL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
@@ -154,7 +154,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;IXWEBSOCKET_USE_TLS;IXWEBSOCKET_USE_SCHANNEL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
@@ -204,6 +204,7 @@
     <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocket.cpp" />
     <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketConnect.cpp" />
     <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketFactory.cpp" />
+    <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketSchannel.cpp" />
     <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketServer.cpp" />
     <ClCompile Include="external\ixwebsocket\ixwebsocket\IXSocketTLSOptions.cpp" />
     <ClCompile Include="external\ixwebsocket\ixwebsocket\IXStrCaseCompare.cpp" />
@@ -260,6 +261,7 @@
     <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocket.h" />
     <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketConnect.h" />
     <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketFactory.h" />
+    <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketSchannel.h" />
     <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketServer.h" />
     <ClInclude Include="external\ixwebsocket\ixwebsocket\IXSocketTLSOptions.h" />
     <ClInclude Include="external\ixwebsocket\ixwebsocket\IXStrCaseCompare.h" />
