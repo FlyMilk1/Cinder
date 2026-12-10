@@ -236,7 +236,7 @@ void Application::connectIsotopeFromUi()
 void Application::syncPhysicsToScene()
 {
 	CinderPhysics::SceneSnapshot snapshot{};
-	if (!isotopeClient.consumeLatestSnapshot(snapshot))
+	if (!isotopeClient.consumeInterpolatedSnapshot(snapshot))
 	{
 		return;
 	}
@@ -411,10 +411,11 @@ void Application::renderUI()
 	ImGui::Text("Active Scene: %s (%s)",
 		stats.sceneId.empty() ? "-" : stats.sceneId.c_str(),
 		hasPhysicsSnapshot ? latestPhysicsSnapshot.sceneType.c_str() : "Scene3D");
-	ImGui::Text("Ticks: %llu  |  Broadcasts: %llu  |  Snapshots: %llu",
+	ImGui::Text("Ticks: %llu  |  Broadcasts: %llu  |  Snapshots: %llu  |  Buffer Queue: %zu",
 		static_cast<unsigned long long>(stats.tickCount),
 		static_cast<unsigned long long>(stats.broadcastCount),
-		static_cast<unsigned long long>(stats.snapshotVersion));
+		static_cast<unsigned long long>(stats.snapshotVersion),
+		stats.queuedSnapshotBuffers);
 	if (stats.lastRttMs >= 0.0)
 	{
 		ImGui::Text("Server RTT: %.2f ms", stats.lastRttMs);

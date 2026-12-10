@@ -175,6 +175,7 @@
     <ClCompile Include="src\network\IsotopeClient.cpp" />
     <ClCompile Include="src\network\IsotopeProtocol.cpp" />
     <ClCompile Include="src\physics\PhysicsSceneLoader.cpp" />
+    <ClCompile Include="src\physics\PhysicsUtil.cpp" />
     <ClCompile Include="src\platform\Win32Window.cpp" />
     <ClCompile Include="src\ui\ImGuiLayer.cpp" />
     <ClCompile Include="src\utils\AssetLocator.cpp" />
@@ -229,6 +230,7 @@
     <ClInclude Include="src\network\IsotopeProtocol.h" />
     <ClInclude Include="src\physics\PhysicsSceneLoader.h" />
     <ClInclude Include="src\physics\PhysicsTypes.h" />
+    <ClInclude Include="src\physics\PhysicsUtil.h" />
     <ClInclude Include="src\platform\Win32Window.h" />
     <ClInclude Include="src\ui\ImGuiLayer.h" />
     <ClInclude Include="src\utils\AssetLocator.h" />

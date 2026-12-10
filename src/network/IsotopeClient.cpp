@@ -1,5 +1,6 @@
 #include "network/IsotopeClient.h"
 #include "network/IsotopeProtocol.h"
+#include "physics/PhysicsUtil.h"
 
 #include <ixwebsocket/IXNetSystem.h>
 #include <ixwebsocket/IXWebSocket.h>
@@ -8,7 +9,9 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <deque>
 #include <iostream>
+#include <limits>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
@@ -19,6 +22,8 @@ namespace CinderNetwork
 	{
 		using SteadyClock = std::chrono::steady_clock;
 		constexpr auto kInFlightTimeout = std::chrono::milliseconds(2000);
+		constexpr size_t kMaxCompletedSnapshotBuffers = 3;
+		constexpr double kIdleGapThresholdSeconds = 0.25;
 	}
 
 	const char* connectionStateToString(ConnectionState state)
@@ -65,8 +70,12 @@ namespace CinderNetwork
 
 		mutable std::mutex snapshotMutex;
 		CinderPhysics::SceneSnapshot latestSnapshot{};
+		std::deque<CinderPhysics::SnapshotBuffer> snapshotQueue;
 		uint64_t snapshotVersion = 0;
 		uint64_t lastConsumedVersion = 0;
+		uint64_t lastInterpolatedSequence = 0;
+		SteadyClock::time_point lastSnapshotChangeTime{};
+		uint8_t recentFramesPerSnapshot = 1;
 
 		std::string nextRequestIdLocked()
 		{
@@ -81,12 +90,91 @@ namespace CinderNetwork
 			return reqId;
 		}
 
-		void publishSnapshot(CinderPhysics::SceneSnapshot&& snapshot)
+		void resetSnapshotsLocked()
 		{
-			std::lock_guard<std::mutex> lock(snapshotMutex);
+			latestSnapshot = CinderPhysics::SceneSnapshot{};
+			snapshotQueue.clear();
+			snapshotVersion = 0;
+			lastConsumedVersion = 0;
+			lastInterpolatedSequence = 0;
+			lastSnapshotChangeTime = {};
+			recentFramesPerSnapshot = 1;
+		}
+
+		void publishSnapshotLocked(CinderPhysics::SceneSnapshot&& snapshot, bool resetQueue = false)
+		{
+			const auto now = SteadyClock::now();
+
+			if (resetQueue)
+			{
+				snapshotQueue.clear();
+				lastInterpolatedSequence = 0;
+				lastSnapshotChangeTime = now;
+				recentFramesPerSnapshot = 1;
+			}
+			else if (snapshotVersion > 0 &&
+				!snapshotQueue.empty() &&
+				CinderPhysics::PhysicsUtil::areSnapshotsEqual(latestSnapshot, snapshot))
+			{
+				return;
+			}
+
 			++snapshotVersion;
 			snapshot.sequence = snapshotVersion;
-			latestSnapshot = std::move(snapshot);
+			latestSnapshot = snapshot;
+
+			if (snapshotQueue.empty())
+			{
+				CinderPhysics::SnapshotBuffer firstBuffer{};
+				firstBuffer.snapshotA = std::move(snapshot);
+				firstBuffer.hasSnapshotA = true;
+				firstBuffer.framesSinceLastChange = 0;
+				snapshotQueue.push_back(std::move(firstBuffer));
+				lastSnapshotChangeTime = now;
+				return;
+			}
+
+			CinderPhysics::SnapshotBuffer& currentBuffer = snapshotQueue.back();
+			if (lastSnapshotChangeTime != SteadyClock::time_point{})
+			{
+				const double elapsedSeconds =
+					std::chrono::duration<double>(now - lastSnapshotChangeTime).count();
+				if (elapsedSeconds > kIdleGapThresholdSeconds)
+				{
+					currentBuffer.framesSinceLastChange =
+						(std::max)(static_cast<uint8_t>(1), recentFramesPerSnapshot);
+				}
+				else if (currentBuffer.framesSinceLastChange > 0)
+				{
+					const int blended =
+						(static_cast<int>(recentFramesPerSnapshot) +
+						 static_cast<int>(currentBuffer.framesSinceLastChange) + 1) / 2;
+					recentFramesPerSnapshot =
+						static_cast<uint8_t>(std::clamp(blended, 1, 16));
+				}
+			}
+
+			currentBuffer.snapshotB = snapshot;
+			currentBuffer.hasSnapshotB = true;
+
+			CinderPhysics::SnapshotBuffer nextBuffer{};
+			nextBuffer.snapshotA = std::move(snapshot);
+			nextBuffer.hasSnapshotA = true;
+			nextBuffer.framesSinceLastChange = 0;
+			snapshotQueue.push_back(std::move(nextBuffer));
+
+			lastSnapshotChangeTime = now;
+
+			while (snapshotQueue.size() > kMaxCompletedSnapshotBuffers + 1)
+			{
+				snapshotQueue.pop_front();
+			}
+		}
+
+		void publishSnapshot(CinderPhysics::SceneSnapshot&& snapshot, bool resetQueue = false)
+		{
+			std::lock_guard<std::mutex> lock(snapshotMutex);
+			publishSnapshotLocked(std::move(snapshot), resetQueue);
 		}
 
 		void handleOpen()
@@ -243,7 +331,9 @@ namespace CinderNetwork
 			if (msg.hasScene &&
 				(msg.kind == IsotopeMessageKind::ResponseOk || msg.kind == IsotopeMessageKind::EventSceneUpdated))
 			{
-				publishSnapshot(std::move(msg.scene));
+				const bool resetQueue =
+					(msg.kind == IsotopeMessageKind::ResponseOk && msg.action == "create_scene");
+				publishSnapshot(std::move(msg.scene), resetQueue);
 			}
 			else if (msg.kind == IsotopeMessageKind::EventRigidBodyCreated && msg.hasRigidBody)
 			{
@@ -251,18 +341,19 @@ namespace CinderNetwork
 				const std::string key = msg.rigidBodyId.empty() ? msg.rigidBody.id : msg.rigidBodyId;
 				if (!key.empty())
 				{
-					latestSnapshot.bodies[key] = std::move(msg.rigidBody);
-					++snapshotVersion;
-					latestSnapshot.sequence = snapshotVersion;
+					CinderPhysics::SceneSnapshot updated = latestSnapshot;
+					updated.bodies[key] = std::move(msg.rigidBody);
+					publishSnapshotLocked(std::move(updated));
 				}
 			}
 			else if (msg.kind == IsotopeMessageKind::EventRigidBodyRemoved && !msg.rigidBodyId.empty())
 			{
 				std::lock_guard<std::mutex> lock(snapshotMutex);
-				if (latestSnapshot.bodies.erase(msg.rigidBodyId) > 0)
+				if (latestSnapshot.bodies.find(msg.rigidBodyId) != latestSnapshot.bodies.end())
 				{
-					++snapshotVersion;
-					latestSnapshot.sequence = snapshotVersion;
+					CinderPhysics::SceneSnapshot updated = latestSnapshot;
+					updated.bodies.erase(msg.rigidBodyId);
+					publishSnapshotLocked(std::move(updated));
 				}
 			}
 
@@ -489,9 +580,7 @@ namespace CinderNetwork
 
 		{
 			std::lock_guard<std::mutex> lock(impl->snapshotMutex);
-			impl->latestSnapshot = CinderPhysics::SceneSnapshot{};
-			impl->snapshotVersion = 0;
-			impl->lastConsumedVersion = 0;
+			impl->resetSnapshotsLocked();
 		}
 
 		impl->webSocket.setUrl(config.url);
@@ -612,6 +701,14 @@ namespace CinderNetwork
 			payload = IsotopeProtocol::buildCreateSceneRequest(impl->config.sceneConfig, reqId, true);
 		}
 
+		{
+			std::lock_guard<std::mutex> lock(impl->snapshotMutex);
+			impl->snapshotQueue.clear();
+			impl->lastInterpolatedSequence = 0;
+			impl->lastSnapshotChangeTime = {};
+			impl->recentFramesPerSnapshot = 1;
+		}
+
 		const auto sendInfo = impl->webSocket.sendText(payload);
 		return sendInfo.success;
 	}
@@ -675,6 +772,63 @@ namespace CinderNetwork
 		return true;
 	}
 
+	bool IsotopeClient::consumeInterpolatedSnapshot(CinderPhysics::SceneSnapshot& outSnapshot)
+	{
+		std::lock_guard<std::mutex> lock(impl->snapshotMutex);
+		if (impl->snapshotQueue.empty())
+		{
+			return false;
+		}
+
+		CinderPhysics::SnapshotBuffer& openBuffer = impl->snapshotQueue.back();
+		if (!openBuffer.hasSnapshotB &&
+			openBuffer.framesSinceLastChange < (std::numeric_limits<uint8_t>::max)())
+		{
+			++openBuffer.framesSinceLastChange;
+		}
+
+		while (impl->snapshotQueue.size() >= 3 &&
+			impl->snapshotQueue.front().isComplete() &&
+			impl->snapshotQueue.front().framesSinceLastChange == 0 &&
+			impl->snapshotQueue[1].isComplete())
+		{
+			impl->snapshotQueue.pop_front();
+		}
+
+		CinderPhysics::SnapshotBuffer& front = impl->snapshotQueue.front();
+		if (!front.isComplete())
+		{
+			if (front.hasSnapshotA && impl->lastInterpolatedSequence != front.snapshotA.sequence)
+			{
+				outSnapshot = front.snapshotA;
+				impl->lastInterpolatedSequence = front.snapshotA.sequence;
+				return true;
+			}
+			return false;
+		}
+
+		const uint8_t frameCount =
+			(std::max)(static_cast<uint8_t>(1), front.framesSinceLastChange);
+		if (front.currentFrame < frameCount)
+		{
+			++front.currentFrame;
+		}
+
+		outSnapshot = CinderPhysics::PhysicsUtil::getSnapshotInterpolated(front, front.currentFrame);
+
+		if (front.currentFrame >= frameCount)
+		{
+			impl->lastInterpolatedSequence = front.snapshotB.sequence;
+			impl->snapshotQueue.pop_front();
+		}
+		else
+		{
+			impl->lastInterpolatedSequence = 0;
+		}
+
+		return true;
+	}
+
 	IsotopeClientStats IsotopeClient::getStats() const
 	{
 		IsotopeClientStats stats{};
@@ -695,6 +849,7 @@ namespace CinderNetwork
 		{
 			std::lock_guard<std::mutex> lock(impl->snapshotMutex);
 			stats.snapshotVersion = impl->snapshotVersion;
+			stats.queuedSnapshotBuffers = impl->snapshotQueue.size();
 		}
 		return stats;
 	}

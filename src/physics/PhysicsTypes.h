@@ -92,4 +92,19 @@ namespace CinderPhysics
 		uint64_t sequence = 0;
 		std::unordered_map<std::string, RigidBodyState> bodies;
 	};
+
+	struct SnapshotBuffer
+	{
+		SceneSnapshot snapshotA{};
+		SceneSnapshot snapshotB{};
+		bool hasSnapshotA = false;
+		bool hasSnapshotB = false;
+		uint8_t framesSinceLastChange = 0;
+		uint8_t currentFrame = 0;
+
+		bool isComplete() const
+		{
+			return hasSnapshotA && hasSnapshotB;
+		}
+	};
 }

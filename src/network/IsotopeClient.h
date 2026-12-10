@@ -20,7 +20,7 @@ namespace CinderNetwork
 
 	struct IsotopeClientConfig
 	{
-		std::string url = "ws://localhost:6464/ws";
+		std::string url = "wss://isotope.jyonchev.me/ws";
 		CinderPhysics::PhysicsSceneConfig sceneConfig{};
 		bool createSceneOnConnect = true;
 		bool autoStep = true;
@@ -40,6 +40,7 @@ namespace CinderNetwork
 		uint64_t tickCount = 0;
 		uint64_t broadcastCount = 0;
 		uint64_t snapshotVersion = 0;
+		size_t queuedSnapshotBuffers = 0;
 		double lastRttMs = -1.0;
 		std::string lastError;
 	};
@@ -70,6 +71,7 @@ namespace CinderNetwork
 
 		bool consumeLatestSnapshot(CinderPhysics::SceneSnapshot& outSnapshot);
 		bool getLatestSnapshot(CinderPhysics::SceneSnapshot& outSnapshot) const;
+		bool consumeInterpolatedSnapshot(CinderPhysics::SceneSnapshot& outSnapshot);
 		IsotopeClientStats getStats() const;
 
 	private:
