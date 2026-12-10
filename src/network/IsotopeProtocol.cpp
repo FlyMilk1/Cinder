@@ -228,6 +228,55 @@ namespace CinderNetwork
 			return false;
 		}
 
+		bool parseQuat(const rapidjson::Value& val, CinderPhysics::Quat& outQuat)
+		{
+			CinderPhysics::Quat q{};
+			if (val.IsObject())
+			{
+				const auto* wVal = findMember(val, "w");
+				const auto* xVal = findMember(val, "x");
+				const auto* yVal = findMember(val, "y");
+				const auto* zVal = findMember(val, "z");
+				if (!wVal || !xVal || !yVal || !zVal ||
+					!parseNumberValue(*wVal, q.w) ||
+					!parseNumberValue(*xVal, q.x) ||
+					!parseNumberValue(*yVal, q.y) ||
+					!parseNumberValue(*zVal, q.z))
+				{
+					return false;
+				}
+			}
+			else if (val.IsArray() && val.Size() == 4)
+			{
+				if (!parseNumberValue(val[0], q.w) ||
+					!parseNumberValue(val[1], q.x) ||
+					!parseNumberValue(val[2], q.y) ||
+					!parseNumberValue(val[3], q.z))
+				{
+					return false;
+				}
+			}
+			else
+			{
+				return false;
+			}
+
+			if (!q.isFinite())
+			{
+				return false;
+			}
+
+			const double lenSq = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
+			if (lenSq <= 1e-12)
+			{
+				return false;
+			}
+
+			const double invLen = 1.0 / std::sqrt(lenSq);
+			outQuat = CinderPhysics::Quat{ q.x * invLen, q.y * invLen, q.z * invLen, q.w * invLen };
+			return true;
+		}
+
 		bool parseRigidBodyState(
 			const rapidjson::Value& obj,
 			const std::string& idHint,
@@ -287,6 +336,14 @@ namespace CinderNetwork
 					{
 						state.rotation = CinderPhysics::Vec3{ 0.0, 0.0, rz };
 					}
+				}
+			}
+
+			if (const auto* oriVal = findMember(obj, "orientation"))
+			{
+				if (parseQuat(*oriVal, state.orientation))
+				{
+					state.hasOrientation = true;
 				}
 			}
 

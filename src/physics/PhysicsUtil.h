@@ -21,5 +21,7 @@ namespace CinderPhysics
 			const SceneSnapshot& snapshotA,
 			const SceneSnapshot& snapshotB,
 			double epsilon = 1e-6);
+
+		static Vec3 quaternionToRollPitchYaw(const Quat& orientation);
 	};
 }

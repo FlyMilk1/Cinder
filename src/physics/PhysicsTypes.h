@@ -21,6 +21,19 @@ namespace CinderPhysics
 		}
 	};
 
+	struct Quat
+	{
+		double x = 0.0;
+		double y = 0.0;
+		double z = 0.0;
+		double w = 1.0;
+
+		bool isFinite() const
+		{
+			return std::isfinite(x) && std::isfinite(y) && std::isfinite(z) && std::isfinite(w);
+		}
+	};
+
 	enum class ColliderType
 	{
 		None,
@@ -50,6 +63,8 @@ namespace CinderPhysics
 
 		Vec3 position{};
 		Vec3 rotation{};
+		Quat orientation{};
+		bool hasOrientation = false;
 		Vec3 velocity{};
 		Vec3 acceleration{};
 		Vec3 angularVelocity{};
@@ -77,6 +92,8 @@ namespace CinderPhysics
 
 		Vec3 position{};
 		Vec3 rotation{};
+		Quat orientation{};
+		bool hasOrientation = false;
 		Vec3 velocity{};
 		Vec3 acceleration{};
 		Vec3 angularVelocity{};

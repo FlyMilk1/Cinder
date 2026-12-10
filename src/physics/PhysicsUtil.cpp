@@ -72,14 +72,6 @@ namespace CinderPhysics
 			};
 		}
 
-		struct Quat
-		{
-			double x = 0.0;
-			double y = 0.0;
-			double z = 0.0;
-			double w = 1.0;
-		};
-
 		Quat quatConjugate(const Quat& q)
 		{
 			return Quat{ -q.x, -q.y, -q.z, q.w };
@@ -104,6 +96,31 @@ namespace CinderPhysics
 			}
 			const double invLen = 1.0 / std::sqrt(lenSq);
 			return Quat{ q.x * invLen, q.y * invLen, q.z * invLen, q.w * invLen };
+		}
+
+		bool quatNearlyEqual(const Quat& a, const Quat& b, double eps)
+		{
+			if (!a.isFinite() || !b.isFinite())
+			{
+				return doublesNearlyEqual(a.x, b.x, eps) &&
+					doublesNearlyEqual(a.y, b.y, eps) &&
+					doublesNearlyEqual(a.z, b.z, eps) &&
+					doublesNearlyEqual(a.w, b.w, eps);
+			}
+			const Quat na = quatNormalize(a);
+			Quat nb = quatNormalize(b);
+			const double dot = na.x * nb.x + na.y * nb.y + na.z * nb.z + na.w * nb.w;
+			if (dot < 0.0)
+			{
+				nb.x = -nb.x;
+				nb.y = -nb.y;
+				nb.z = -nb.z;
+				nb.w = -nb.w;
+			}
+			return doublesNearlyEqual(na.x, nb.x, eps) &&
+				doublesNearlyEqual(na.y, nb.y, eps) &&
+				doublesNearlyEqual(na.z, nb.z, eps) &&
+				doublesNearlyEqual(na.w, nb.w, eps);
 		}
 
 		// Matches DirectX::XMMatrixRotationRollPitchYaw(pitch=x, yaw=y, roll=z)
@@ -301,7 +318,21 @@ namespace CinderPhysics
 				(bodyA.angularVelocity.y + bodyB.angularVelocity.y) * 0.5,
 				(bodyA.angularVelocity.z + bodyB.angularVelocity.z) * 0.5
 			};
-			interpolated.rotation = slerpRotation(bodyA.rotation, bodyB.rotation, avgAngularVelocity, t);
+			if (bodyA.hasOrientation && bodyB.hasOrientation &&
+				bodyA.orientation.isFinite() && bodyB.orientation.isFinite())
+			{
+				const Quat qA = quatNormalize(bodyA.orientation);
+				const Quat qB = quatNormalize(bodyB.orientation);
+				const Vec3 omega = avgAngularVelocity.isFinite() ? avgAngularVelocity : Vec3{};
+				const Quat qInterp = slerpQuat(qA, qB, omega, t);
+				interpolated.orientation = qInterp;
+				interpolated.hasOrientation = true;
+				interpolated.rotation = rollPitchYawFromQuaternion(qInterp);
+			}
+			else
+			{
+				interpolated.rotation = slerpRotation(bodyA.rotation, bodyB.rotation, avgAngularVelocity, t);
+			}
 			interpolated.velocity = lerpVec3(bodyA.velocity, bodyB.velocity, t);
 			interpolated.acceleration = lerpVec3(bodyA.acceleration, bodyB.acceleration, t);
 			interpolated.angularVelocity = lerpVec3(bodyA.angularVelocity, bodyB.angularVelocity, t);
@@ -349,13 +380,18 @@ namespace CinderPhysics
 			}
 
 			const RigidBodyState& bodyB = itB->second;
+			const bool rotEqual = (bodyA.hasOrientation && bodyB.hasOrientation)
+				? quatNearlyEqual(bodyA.orientation, bodyB.orientation, epsilon)
+				: vec3NearlyEqual(bodyA.rotation, bodyB.rotation, epsilon);
+
 			if (bodyA.isStatic != bodyB.isStatic ||
 				bodyA.colliderType != bodyB.colliderType ||
+				bodyA.hasOrientation != bodyB.hasOrientation ||
 				!doublesNearlyEqual(bodyA.mass, bodyB.mass, epsilon) ||
 				!doublesNearlyEqual(bodyA.bounciness, bodyB.bounciness, epsilon) ||
 				!doublesNearlyEqual(bodyA.drag, bodyB.drag, epsilon) ||
 				!vec3NearlyEqual(bodyA.position, bodyB.position, epsilon) ||
-				!vec3NearlyEqual(bodyA.rotation, bodyB.rotation, epsilon) ||
+				!rotEqual ||
 				!vec3NearlyEqual(bodyA.velocity, bodyB.velocity, epsilon) ||
 				!vec3NearlyEqual(bodyA.acceleration, bodyB.acceleration, epsilon) ||
 				!vec3NearlyEqual(bodyA.angularVelocity, bodyB.angularVelocity, epsilon))
@@ -365,5 +401,14 @@ namespace CinderPhysics
 		}
 
 		return true;
+	}
+
+	Vec3 PhysicsUtil::quaternionToRollPitchYaw(const Quat& orientation)
+	{
+		if (!orientation.isFinite())
+		{
+			return Vec3{};
+		}
+		return rollPitchYawFromQuaternion(orientation);
 	}
 }

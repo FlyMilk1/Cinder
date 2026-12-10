@@ -2,6 +2,7 @@
 
 #include "imgui.h"
 #include "physics/PhysicsSceneLoader.h"
+#include "physics/PhysicsUtil.h"
 #include "utils/AssetLocator.h"
 
 #include <algorithm>
@@ -265,7 +266,22 @@ void Application::syncPhysicsToScene()
 			}
 		}
 
-		if (bodyState.rotation.isFinite())
+		if (bodyState.hasOrientation && bodyState.orientation.isFinite())
+		{
+			const CinderPhysics::Vec3 rpy =
+				CinderPhysics::PhysicsUtil::quaternionToRollPitchYaw(bodyState.orientation);
+			const DirectX::XMFLOAT3 nextRot{
+				static_cast<float>(rpy.x),
+				static_cast<float>(rpy.y),
+				static_cast<float>(rpy.z)
+			};
+			if (float3Changed(geoObj->getRotation(), nextRot))
+			{
+				geoObj->setRotation(nextRot);
+				anyTransformChanged = true;
+			}
+		}
+		else if (bodyState.rotation.isFinite())
 		{
 			const DirectX::XMFLOAT3 nextRot{
 				static_cast<float>(bodyState.rotation.x),
